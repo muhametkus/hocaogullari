@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 185" width="100%" height="auto" role="img" aria-label="Hocaoğulları Turizm">
+  <style>
+    .title {
+      font-family: 'Montserrat', 'Gotham', 'Segoe UI', Arial, sans-serif;
+      font-weight: 700;
+      font-size: 106px;
+      letter-spacing: 3px;
+      fill: var(--logo-primary, #0D255B);
+    }
+    .subtitle {
+      font-family: 'Montserrat', 'Gotham', 'Segoe UI', Arial, sans-serif;
+      font-weight: 400;
+      font-size: 42px;
+      letter-spacing: 20px;
+      fill: var(--logo-secondary, #7A7A7A);
+    }
+    .line {
+      stroke: var(--logo-line, var(--logo-secondary, #7A7A7A));
+      stroke-width: 3;
+    }
+  </style>
+
+  
+  <text x="500" y="108" text-anchor="middle" class="title">HOCAOĞULLARI</text>
+
+  
+  <line x1="12" y1="156" x2="295" y2="156" class="line" />
+  <line x1="705" y1="156" x2="988" y2="156" class="line" />
+
+  
+  <text x="510" y="170" text-anchor="middle" class="subtitle">TURİZM</text>
+</svg>

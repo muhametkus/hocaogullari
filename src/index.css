@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --navy-primary: #0F2557;
+    --navy-deep: #0B1120;
+    --silver-metallic: #94A3B8;
+    --silver-light: #E2E8F0;
+    --accent-blue: #2563EB;
+    --accent-amber: #D97706;
+    --surface-light: #F8FAFC;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E3A8A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Smooth glass utilities */
+.glass-navy {
+  background: rgba(15, 37, 87, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.metallic-text {
+  background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 48%, #94A3B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.fleet-card-glow {
+  transition: box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fleet-card-glow:hover {
+  box-shadow: 0 24px 55px -16px rgba(15, 37, 87, 0.35), 0 0 0 1px rgba(37, 99, 235, 0.25);
+}
