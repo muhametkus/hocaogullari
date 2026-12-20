@@ -1,6 +1,8 @@
+'use client';
+
 import { useState, useEffect, type FormEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, Mail, MapPin, Send, CheckCircle2, Clock, Navigation } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, AlertCircle, Clock, Navigation } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteData';
 
 interface ContactSectionProps {
@@ -14,6 +16,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (preselectedService) {
@@ -21,13 +24,33 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
     }
   }, [preselectedService]);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !phone.trim()) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setErrorMsg(null);
+    setShowSuccess(false);
+
+    try {
+      const response = await fetch('/api/teklif', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName,
+          phone,
+          serviceType,
+          message,
+        }),
+      });
+
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+
+      if (!response.ok || !data.ok) {
+        setErrorMsg(data.error ?? 'Mesaj gönderilemedi. Lütfen tekrar deneyiniz.');
+        return;
+      }
+
       setShowSuccess(true);
       setFullName('');
       setPhone('');
@@ -36,7 +59,11 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
       setTimeout(() => {
         setShowSuccess(false);
       }, 5000);
-    }, 650);
+    } catch {
+      setErrorMsg('Sunucuya bağlanılamadı. Lütfen telefon hattımızdan bize ulaşınız.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -45,7 +72,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
       <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#2563EB]/[0.06] blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header (Full-Width Above Cards for Perfect Two-Column Alignment) */}
+        {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -65,15 +92,15 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
           </p>
         </motion.div>
 
-        {/* Equal-Height Two-Column Grid */}
+        {/* Balanced Two-Column Grid */}
         <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          {/* Left Column: Contact Cards (Matches Form Height) */}
+          {/* Left Column: Compact Contact Cards without Awkward Empty Space */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex flex-col gap-4"
+            className="lg:col-span-5 flex flex-col justify-between gap-4"
           >
             {/* Phone */}
             <a
@@ -111,8 +138,8 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
               </div>
             </a>
 
-            {/* Address (Flex-1 to Stretch Evenly with Right Card) */}
-            <div className="flex flex-1 items-start gap-4 rounded-2xl bg-white p-4 sm:p-5 border border-slate-200/90 shadow-sm">
+            {/* Address (Natural Compact Height — No Extra White Gap) */}
+            <div className="flex items-start gap-4 rounded-2xl bg-white p-4 sm:p-5 border border-slate-200/90 shadow-sm">
               <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl bg-[#0F2557] text-white">
                 <MapPin className="h-5 w-5" />
               </div>
@@ -127,7 +154,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   href={CONTACT_INFO.mapsDirectionsHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3.5 inline-flex items-center gap-1.5 rounded-lg bg-[#0F2557]/8 px-3.5 py-2 text-xs font-semibold text-[#0F2557] transition-colors hover:bg-[#2563EB] hover:text-white"
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0F2557]/8 px-3.5 py-2 text-xs font-semibold text-[#0F2557] transition-colors hover:bg-[#2563EB] hover:text-white"
                 >
                   <Navigation className="h-3.5 w-3.5" />
                   <span>Yol Tarifi Al</span>
@@ -145,7 +172,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
             </div>
           </motion.div>
 
-          {/* Right Column: Quote Form (Equal Height via Flex) */}
+          {/* Right Column: Quote Form */}
           <motion.div
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -153,9 +180,9 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
             transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 flex"
           >
-            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-5 sm:p-8 lg:p-9 border border-slate-200/90 shadow-xl shadow-[#0F2557]/6">
+            <div className="relative flex w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-5 sm:p-7 lg:p-8 border border-slate-200/90 shadow-xl shadow-[#0F2557]/6">
               <div>
-                <div className="mb-6">
+                <div className="mb-5">
                   <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2557]">
                     Teklif Formu
                   </h3>
@@ -164,8 +191,8 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
                         htmlFor="fullName"
@@ -180,7 +207,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Örn. Ahmet Yılmaz"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563EB]/10"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 sm:py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563EB]/10"
                       />
                     </div>
 
@@ -198,7 +225,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="0 (5XX) XXX XX XX"
-                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563EB]/10"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 sm:py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563EB]/10"
                       />
                     </div>
                   </div>
@@ -207,7 +234,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5">
                       Hizmet Türü Seçimi
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                       {[
                         'Personel Taşımacılığı',
                         'Öğrenci Taşımacılığı',
@@ -220,7 +247,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                             key={option}
                             type="button"
                             onClick={() => setServiceType(option)}
-                            className={`rounded-xl border px-3 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold transition-all ${
+                            className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-semibold transition-all ${
                               active
                                 ? 'border-[#2563EB] bg-[#2563EB]/8 text-[#0F2557] ring-2 ring-[#2563EB]/20'
                                 : 'border-slate-200 bg-slate-50/60 text-slate-600 hover:border-slate-300 hover:bg-white'
@@ -242,11 +269,11 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     </label>
                     <textarea
                       id="message"
-                      rows={4}
+                      rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Güzergah, kişi sayısı, araç tercihi veya tarih bilgilerini paylaşabilirsiniz..."
-                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563EB]/10"
+                      className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-2.5 sm:py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563EB]/10"
                     />
                   </div>
 
@@ -255,7 +282,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     disabled={isSubmitting}
                     whileHover={{ scale: 1.01 }}
                     whileTap={{ scale: 0.98 }}
-                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#0F2557] px-6 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#0F2557]/25 transition-all hover:bg-[#2563EB] disabled:opacity-70"
+                    className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#0F2557] px-6 py-3.5 text-sm sm:text-base font-semibold text-white shadow-lg shadow-[#0F2557]/25 transition-all hover:bg-[#2563EB] disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/30 border-t-white" />
@@ -269,6 +296,21 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 </form>
               </div>
 
+              {/* Error Alert */}
+              <AnimatePresence>
+                {errorMsg && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    className="mt-4 flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 p-3.5 text-red-900"
+                  >
+                    <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+                    <p className="text-xs sm:text-sm font-medium">{errorMsg}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
               {/* Success Toast Overlay */}
               <AnimatePresence>
                 {showSuccess && (
@@ -277,7 +319,7 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 12, scale: 0.96 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className="mt-5 flex items-center gap-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900"
+                    className="mt-4 flex items-center gap-3.5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
                       <CheckCircle2 className="h-5 w-5" />

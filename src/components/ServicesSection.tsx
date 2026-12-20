@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { Briefcase, GraduationCap, Sparkles, Check, ArrowRight } from 'lucide-react';
 import { SERVICES, type ServiceItem } from '../data/siteData';

@@ -1,3 +1,5 @@
+'use client';
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Users, ArrowUpRight, CheckCircle2, X, ShieldCheck } from 'lucide-react';

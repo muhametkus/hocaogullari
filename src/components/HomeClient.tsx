@@ -1,18 +1,20 @@
+'use client';
+
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
-import { Preloader } from './components/Preloader';
-import { Navbar } from './components/Navbar';
-import { HeroSlider } from './components/HeroSlider';
-import { FleetSection } from './components/FleetSection';
-import { ServicesSection } from './components/ServicesSection';
-import { WhyUsSection } from './components/WhyUsSection';
-import { GallerySection } from './components/GallerySection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
-import { FloatingActions } from './components/FloatingActions';
-import type { FleetVehicle } from './data/siteData';
+import { Preloader } from './Preloader';
+import { Navbar } from './Navbar';
+import { HeroSlider } from './HeroSlider';
+import { FleetSection } from './FleetSection';
+import { ServicesSection } from './ServicesSection';
+import { WhyUsSection } from './WhyUsSection';
+import { GallerySection } from './GallerySection';
+import { ContactSection } from './ContactSection';
+import { Footer } from './Footer';
+import { FloatingActions } from './FloatingActions';
+import type { FleetVehicle } from '@/data/siteData';
 
-export function App() {
+export function HomeClient() {
   const lenisRef = useRef<Lenis | null>(null);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [preselectedService, setPreselectedService] = useState('Personel Taşımacılığı');
@@ -88,5 +90,3 @@ export function App() {
     </div>
   );
 }
-
-export default App;

@@ -2,9 +2,12 @@
 node_modules/
 
 # Build output
+.next/
+out/
 dist/
 dist-ssr/
 *.tsbuildinfo
+next-env.d.ts
 
 # Logs
 *.log

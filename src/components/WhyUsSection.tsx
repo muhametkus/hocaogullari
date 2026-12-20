@@ -1,3 +1,5 @@
+'use client';
+
 import { motion } from 'framer-motion';
 import { ShieldCheck, Clock, Award } from 'lucide-react';
 import { VALUE_PROPS } from '../data/siteData';

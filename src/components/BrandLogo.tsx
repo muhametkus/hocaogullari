@@ -33,7 +33,7 @@ export function BrandLogo({ className = 'h-10 w-auto', variant = 'on-dark' }: Br
         y="108"
         textAnchor="middle"
         style={{
-          fontFamily: "'Montserrat', 'Gotham', 'Segoe UI', Arial, sans-serif",
+          fontFamily: "var(--font-montserrat), 'Montserrat', 'Gotham', 'Segoe UI', Arial, sans-serif",
           fontWeight: 700,
           fontSize: '106px',
           letterSpacing: '3px',
@@ -69,7 +69,7 @@ export function BrandLogo({ className = 'h-10 w-auto', variant = 'on-dark' }: Br
         y="170"
         textAnchor="middle"
         style={{
-          fontFamily: "'Montserrat', 'Gotham', 'Segoe UI', Arial, sans-serif",
+          fontFamily: "var(--font-montserrat), 'Montserrat', 'Gotham', 'Segoe UI', Arial, sans-serif",
           fontWeight: 400,
           fontSize: '42px',
           letterSpacing: '20px',

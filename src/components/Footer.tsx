@@ -1,3 +1,5 @@
+'use client';
+
 import { ArrowUpRight, Phone, Mail, MapPin } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteData';
 import { BrandLogo } from './BrandLogo';
