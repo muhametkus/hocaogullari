@@ -122,10 +122,26 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright Line */}
-        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© 2026 Hocaoğulları Turizm. Tüm hakları saklıdır.</p>
-          <p className="text-slate-500">Pendik, İstanbul · Kurumsal Taşımacılık</p>
+        {/* Bottom Copyright & Developer Signature Line */}
+        <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+          <p className="text-center sm:text-left text-slate-500">
+            © 2026 Hocaoğulları Turizm. Tüm hakları saklıdır.
+          </p>
+
+          <a
+            href="https://muhammetkus.com.tr"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-slate-400 transition-all duration-300 hover:border-[#2563EB]/60 hover:bg-[#2563EB]/15 hover:text-white"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB] transition-transform duration-300 group-hover:scale-125" />
+            <span>Dijital Çözümler</span>
+            <span className="text-slate-600">·</span>
+            <span className="font-display font-semibold tracking-wide text-slate-200 group-hover:text-white">
+              Muhammet KUŞ
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-blue-400 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </div>
       </div>
     </footer>

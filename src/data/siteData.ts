@@ -52,6 +52,10 @@ export const CONTACT_INFO = {
   email: 'info@hocaogullariturizm.com.tr',
   emailHref: 'mailto:info@hocaogullariturizm.com.tr',
   address: 'Fevziçakmak mh. Cemal Gürsel cd. No:115/31, Kaynarca, Pendik / İstanbul',
+  mapsDirectionsHref:
+    'https://www.google.com/maps/dir/?api=1&destination=Fevzi+%C3%87akmak,+Cemal+G%C3%BCrsel+Cd.+No:115,+34899+Pendik/%C4%B0stanbul',
+  mapsEmbedSrc:
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3016.7262390252686!2d29.260072876813375!3d40.877881671368804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cadc9d94d89659%3A0xbcc7cad14b235839!2sFevzi%20%C3%87akmak%2C%20Cemal%20G%C3%BCrsel%20Cd.%20No%3A115%2C%2034899%20Pendik%2F%C4%B0stanbul!5e0!3m2!1str!2str!4v1797724816167!5m2!1str!2str',
 };
 
 export const NAV_LINKS = [

@@ -66,7 +66,7 @@ export function HeroSlider({ onNavigate }: HeroSliderProps) {
       </AnimatePresence>
 
       {/* Main Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-32 md:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-28">
         <div className="max-w-3xl">
           <AnimatePresence mode="wait">
             <motion.div
@@ -118,7 +118,7 @@ export function HeroSlider({ onNavigate }: HeroSliderProps) {
                     transition: { duration: 0.35 },
                   },
                 }}
-                className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] tracking-tight text-white"
+                className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.1] tracking-tight text-white"
               >
                 {slide.title}
               </motion.h1>

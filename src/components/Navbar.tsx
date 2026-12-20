@@ -64,12 +64,12 @@ export function Navbar({ onNavigate }: NavbarProps) {
           <a
             href="#anasayfa"
             onClick={(e) => handleLinkClick(e, '#anasayfa')}
-            className="group flex items-center focus:outline-none"
+            className="group flex items-center min-w-0 focus:outline-none"
           >
             <BrandLogo
               variant="on-dark"
-              className={`w-auto transition-all duration-300 group-hover:opacity-90 ${
-                scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'
+              className={`w-auto max-w-[54vw] sm:max-w-none transition-all duration-300 group-hover:opacity-90 ${
+                scrolled ? 'h-7 sm:h-9' : 'h-8 sm:h-11'
               }`}
             />
           </a>
